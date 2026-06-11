@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#121212">
+  <meta property="og:title" content="Uma surpresa para você">
+  <meta property="og:description" content="Alguém preparou algo especial. Toque para abrir.">
+  <title>Uma surpresa para você</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231ED760' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Biblioteca de ícones (SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+      <symbol id="i-heart-o" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="stage">
+
+    <!-- ABERTURA: destrava o áudio com o primeiro toque -->
+    <section id="gate" class="screen gate">
+      <div class="gate-inner">
+        <div class="gate-logo reveal"><svg class="icon icon-lg"><use href="#i-heart"/></svg></div>
+        <p class="kicker reveal" style="--d:.15s">Sua retrospectiva chegou</p>
+        <h1 class="display gate-title reveal" style="--d:.3s">Feita para<br><span id="gate-nome">Você</span></h1>
+        <p class="gate-sub reveal" style="--d:.45s">Aumente o som e prepare o coração.</p>
+        <button id="btn-iniciar" class="btn-primary reveal" style="--d:.6s">
+          <svg class="icon"><use href="#i-play"/></svg><span>Começar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STORIES: a retrospectiva em si -->
+    <section id="stories" class="screen stories" hidden>
+      <header class="stories-top">
+        <div id="progress-row" class="progress-row"></div>
+        <div class="stories-head">
+          <svg class="icon icon-sm"><use href="#i-note"/></svg>
+          <span id="head-casal"></span>
+          <span class="head-year" id="head-year"></span>
+        </div>
+      </header>
+
+      <div class="slides">
+
+        <article class="slide" data-dur="6500" data-bg="#1ED760" data-ink="#121212">
+          <p class="kicker reveal">12 de junho</p>
+          <h2 class="display slide-title reveal" style="--d:.15s">A nossa<br>retrospectiva</h2>
+          <p class="slide-line reveal" style="--d:.35s">Uma história ouvida em loop o ano inteiro.</p>
+          <p class="hint reveal" style="--d:.6s">Toque para avançar</p>
+        </article>
+
+        <article class="slide" data-dur="10000" data-bg="#4100F5" data-ink="#DFFF61">
+          <p class="kicker reveal">Juntos desde: <span id="c-desde"></span></p>
+          <h2 class="slide-sub reveal" style="--d:.15s">Estamos juntos há</h2>
+          <div class="display num-giant reveal" style="--d:.3s" id="c-dias">0</div>
+          <p class="num-label reveal" style="--d:.35s">dias</p>
+          <p class="slide-line reveal" style="--d:.5s">Ou <strong id="c-breakdown"></strong></p>
+          <p class="clock reveal" style="--d:.65s"><span id="c-clock">00:00:00</span> e contando</p>
+        </article>
+
+        <article class="slide" data-dur="9000" data-bg="#FF7EB6" data-ink="#3D0A26">
+          <p class="kicker reveal">Os números não mentem</p>
+          <h2 class="display slide-title reveal" style="--d:.15s">Nós, em<br>números</h2>
+          <div class="stats-grid" id="stats-grid"></div>
+        </article>
+
+        <article class="slide" data-dur="10000" data-bg="#FFC862" data-ink="#1A1A1A">
+          <p class="kicker reveal">Os mais tocados do ano</p>
+          <h2 class="display slide-title reveal" style="--d:.15s">Top 5 momentos</h2>
+          <ol class="top-list" id="top-list"></ol>
+        </article>
+
+        <article class="slide" data-dur="11000" data-bg="#121212" data-ink="#FFFFFF" data-hook="fotos">
+          <p class="kicker reveal">Retrospectiva em imagens</p>
+          <figure class="foto-frame reveal" style="--d:.2s">
+            <img id="slide-foto" alt="Foto do casal">
+          </figure>
+          <p class="foto-cap" id="slide-foto-cap"></p>
+          <p class="slide-line dim">Cada capa, uma lembrança.</p>
+        </article>
+
+        <article class="slide" data-dur="8500" data-bg="#FF4632" data-ink="#FFEDE9">
+          <p class="kicker reveal">No repeat o ano inteiro</p>
+          <h2 class="display slide-title reveal" style="--d:.15s">A música<br>do casal</h2>
+          <div class="reveal-cover reveal" style="--d:.35s"><img id="reveal-cover" alt="Capa da música"></div>
+          <p class="track-name reveal" style="--d:.5s" id="reveal-title"></p>
+          <p class="track-artist reveal" style="--d:.55s" id="reveal-artist"></p>
+        </article>
+
+        <article class="slide" data-dur="7000" data-bg="#121212" data-ink="#1ED760">
+          <p class="slide-sub reveal">No meu top de todos os tempos,<br>em primeiro lugar, sempre…</p>
+          <h2 class="display num-giant reveal" style="--d:.7s">Você.</h2>
+        </article>
+
+        <article class="slide" data-dur="14000" data-bg="#1ED760" data-ink="#121212">
+          <p class="kicker reveal">Isso foi só o começo</p>
+          <h2 class="display slide-title reveal" style="--d:.15s">Agora, aperte<br>o play</h2>
+          <p class="slide-line reveal" style="--d:.3s">A nossa música e uma carta estão esperando por você.</p>
+          <button id="btn-player" class="btn-dark reveal" style="--d:.5s">
+            <svg class="icon"><use href="#i-play"/></svg><span>Abrir nossa playlist</span>
+          </button>
+        </article>
+
+      </div>
+
+      <div class="tap-zones" id="tap-zones">
+        <div class="tz" id="tz-prev"></div>
+        <div class="tz" id="tz-next"></div>
+      </div>
+    </section>
+
+    <!-- PLAYER: tela final "tocando agora" -->
+    <section id="player" class="screen player" hidden>
+      <div class="player-scroll">
+        <header class="player-top">
+          <button class="iconbtn" id="btn-back" aria-label="Voltar para a retrospectiva">
+            <svg class="icon"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="player-top-mid">
+            <span class="pt-kicker">Tocando da retrospectiva</span>
+            <span class="pt-title" id="pl-casal"></span>
+          </div>
+          <button class="iconbtn" aria-label="Mais opções">
+            <svg class="icon"><use href="#i-dots"/></svg>
+          </button>
+        </header>
+
+        <div class="art">
+          <img id="art-a" alt="Capa do álbum">
+          <img id="art-b" alt="">
+        </div>
+        <p class="art-cap" id="art-cap"></p>
+
+        <div class="trackrow">
+          <div class="trackmeta">
+            <p class="pl-title" id="pl-title"></p>
+            <p class="pl-artist" id="pl-artist"></p>
+          </div>
+          <button class="iconbtn like" id="btn-like" aria-label="Curtir">
+            <svg class="icon"><use href="#i-heart-o"/></svg>
+          </button>
+        </div>
+
+        <div class="seekwrap">
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progresso da música">
+          <div class="times"><span id="t-cur">0:00</span><span id="t-dur">--:--</span></div>
+        </div>
+
+        <div class="controls">
+          <button class="iconbtn toggle" id="btn-shuffle" aria-label="Aleatório">
+            <svg class="icon"><use href="#i-shuffle"/></svg>
+          </button>
+          <button class="iconbtn" id="btn-prev" aria-label="Foto anterior">
+            <svg class="icon icon-md"><use href="#i-prev"/></svg>
+          </button>
+          <button class="playbtn" id="btn-play" aria-label="Tocar ou pausar">
+            <svg class="icon icon-md"><use id="play-ico" href="#i-pause"/></svg>
+          </button>
+          <button class="iconbtn" id="btn-next" aria-label="Próxima foto">
+            <svg class="icon icon-md"><use href="#i-next"/></svg>
+          </button>
+          <button class="iconbtn toggle active" id="btn-repeat" aria-label="Repetir">
+            <svg class="icon"><use href="#i-repeat"/></svg>
+          </button>
+        </div>
+
+        <section class="lyrics">
+          <div class="lyrics-head">
+            <span>Carta</span>
+            <svg class="icon icon-sm"><use href="#i-heart"/></svg>
+          </div>
+          <div id="lyrics-lines"></div>
+          <p class="lyrics-sign" id="lyrics-sign"></p>
+        </section>
+
+        <section class="queue">
+          <h3 class="queue-title">A seguir na nossa história</h3>
+          <div id="queue-list"></div>
+        </section>
+
+        <footer class="player-foot"><p id="foot-text"></p></footer>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="audio" loop preload="auto"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
